@@ -1,0 +1,9 @@
+# SKMC AI Provider Configuration Template
+# Never add real API keys or passwords here.
+
+PROVIDER_NAME=CommandCode
+BASE_URL=https://api.commandcode.ai/provider/v1
+API_KEY=YOUR_API_KEY_HERE
+MODEL_DISPLAY_NAME=DeepSeek V4 Flash (latest)
+MODEL_ID=YOUR_MODEL_ID_HERE
+API_TYPE=Chat Completions

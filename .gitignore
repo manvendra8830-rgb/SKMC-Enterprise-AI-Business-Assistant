@@ -1,0 +1,63 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+/logs/
+error-log.txt
+import-log.txt
+
+# Private database and backups
+*.sqlite
+*.sqlite3
+*.db
+*.wal
+*.shm
+*.dump
+*.backup
+*.sql.gz
+/database-backups/
+/backups/
+
+# Private generated data (root only)
+/reports/
+/uploads/
+/csv/
+
+# Docker runtime data
+/docker-data/
+/postgres-data/
+/open-webui-data/
+# Exclude unrelated project components from this Open WebUI upload
+/backend/
+/requirements.txt
+/tally_schema.sql 
+# Exclude original upstream clone 
+/open-webui/
