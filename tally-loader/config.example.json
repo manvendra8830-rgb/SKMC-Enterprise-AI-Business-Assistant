@@ -1,0 +1,22 @@
+{
+  "database": {
+    "technology": "postgres",
+    "server": "host.docker.internal",
+    "port": 5432,
+    "ssl": false,
+    "schema": "tally_db",
+    "username": "YOUR_DATABASE_USERNAME",
+    "password": "CHANGE_ME",
+    "loadmethod": "YOUR_LOAD_METHOD"
+  },
+  "tally": {
+    "definition": "tally-export-config.yaml",
+    "server": "host.docker.internal",
+    "port": 9000,
+    "fromdate": "YYYY-MM-DD",
+    "todate": "YYYY-MM-DD",
+    "sync": "full",
+    "frequency": 0,
+    "company": "YOUR_TALLY_COMPANY_NAME"
+  }
+}

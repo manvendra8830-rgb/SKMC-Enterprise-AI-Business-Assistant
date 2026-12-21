@@ -1,0 +1,24 @@
+services:
+  tally-loader:
+    image: tally-loader:local
+    container_name: tally-loader
+    working_dir: /app
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./csv:/app/csv
+      - ./import-log.txt:/app/import-log.txt
+      - ./error-log.txt:/app/error-log.txt
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command:
+      - "node"
+      - "./dist/index.mjs"
+      - "--database-server"
+      - "host.docker.internal"
+      - "--database-schema"
+      - "tally_db"
+      - "--tally-server"
+      - "host.docker.internal"
+      - "--tally-truncate"
+      - "false"
+    restart: "no"

@@ -1,0 +1,12 @@
+node_modules
+.git
+.github
+.vscode
+reports
+csv
+*.log
+error-log.txt
+import-log.txt
+config.json
+.env
+.env.*

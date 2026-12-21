@@ -61,3 +61,10 @@ import-log.txt
 /tally_schema.sql 
 # Exclude original upstream clone 
 /open-webui/
+
+# Tally Loader private configuration and runtime files
+/tally-loader/config.json
+/tally-loader/.git/
+/tally-loader/csv/
+/tally-loader/reports/
+/tally-loader/node_modules/
