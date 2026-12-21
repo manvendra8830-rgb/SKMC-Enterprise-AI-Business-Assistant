@@ -1,0 +1,37 @@
+
+services:
+  postgres:
+    image: postgres:16@sha256:a58e0deb74f7f4e9241cabc21dc18b9ba9d1e6d311fe099edbfd52fc8692c811
+    container_name: tally-postgres
+    restart: always
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: tally_db
+      PGDATA: /var/lib/postgresql/data
+
+    ports:
+      - "127.0.0.1:5432:5432"
+
+    volumes:
+      - tally-pgdata:/var/lib/postgresql/data
+
+    networks:
+      - skmc-ai-network
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tally_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  tally-pgdata:
+    name: tally-pgdata
+
+networks:
+  skmc-ai-network:
+    external: true
+    name: skmc-ai-network
